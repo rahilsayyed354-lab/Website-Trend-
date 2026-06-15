@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, system-ui, sans-serif); color: var(--color-text-primary); background: transparent; padding: 1.5rem 1rem; }
+  .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+  .metric-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; letter-spacing: 0.02em; }
+  .metric-value { font-size: 22px; font-weight: 500; }
+  .metric-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; }
+  .metric-up { color: #3B6D11; }
+  .metric-down { color: #A32D2D; }
+  .section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 1rem; letter-spacing: 0.03em; text-transform: uppercase; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 12px; color: var(--color-text-secondary); }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .source-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .source-table th { text-align: left; font-weight: 500; font-size: 11px; color: var(--color-text-secondary); padding: 0 0 8px 0; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .source-table td { padding: 9px 0; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: middle; }
+  .source-table tr:last-child td { border-bottom: none; }
+  .source-name { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .bar-wrap { background: var(--color-background-secondary); border-radius: 4px; height: 6px; width: 100%; }
+  .bar-fill { height: 6px; border-radius: 4px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+  .badge-up { background: #EAF3DE; color: #3B6D11; }
+  .badge-down { background: #FCEBEB; color: #A32D2D; }
+  .tab-row { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .tab { font-size: 12px; padding: 4px 12px; border-radius: 20px; border: 0.5px solid var(--color-border-tertiary); cursor: pointer; background: transparent; color: var(--color-text-secondary); }
+  .tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); font-weight: 500; border-color: var(--color-border-secondary); }
+  .device-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .device-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+  .device-icon { font-size: 22px; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .device-val { font-size: 18px; font-weight: 500; }
+  .device-lbl { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .top-pages { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .top-pages th { text-align: left; font-weight: 500; font-size: 11px; color: var(--color-text-secondary); padding: 0 0 8px 0; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .top-pages td { padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px; color: var(--color-text-secondary); }
+  .top-pages tr:last-child td { border-bottom: none; }
+  .page-path { font-weight: 500; color: var(--color-text-primary); font-family: var(--font-mono, monospace); font-size: 12px; }
+  .spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 20px; }
+  .spark-bar { width: 4px; border-radius: 1px; background: #185FA5; }
+</style>
+</head>
+<body>
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">Website Traffic Sources Analytics Dashboard</h2>
+
+<!-- Metric Cards -->
+<div class="metric-grid">
+  <div class="metric-card">
+    <div class="metric-label">Total visitors</div>
+    <div class="metric-value">84,312</div>
+    <div class="metric-sub metric-up">↑ 12.4% vs last month</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Pageviews</div>
+    <div class="metric-value">241,580</div>
+    <div class="metric-sub metric-up">↑ 8.1% vs last month</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Bounce rate</div>
+    <div class="metric-value">38.6%</div>
+    <div class="metric-sub metric-up">↓ 2.3% improvement</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Avg. session</div>
+    <div class="metric-value">3m 24s</div>
+    <div class="metric-sub metric-down">↓ 0.8% vs last month</div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="chart-row">
+
+  <!-- Traffic Over Time -->
+  <div class="section">
+    <div class="section-title">Traffic over time</div>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#185FA5"></span>Organic 65%</span>
+      <span><span class="legend-dot" style="background:#0F6E56"></span>Direct 18%</span>
+      <span><span class="legend-dot" style="background:#BA7517"></span>Referral 10%</span>
+      <span><span class="legend-dot" style="background:#993556"></span>Social 7%</span>
+    </div>
+    <div style="position:relative;width:100%;height:200px">
+      <canvas id="lineChart" role="img" aria-label="Line chart of website traffic over 6 months, broken down by organic, direct, referral, and social sources.">Traffic by source Jan–Jun: Organic grew from 18k to 26k; Direct 5k to 7k; Referral 2k to 4k; Social 1k to 3k.</canvas>
+    </div>
+  </div>
+
+  <!-- Source Donut -->
+  <div class="section">
+    <div class="section-title">Source breakdown</div>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#185FA5"></span>Organic 65%</span>
+      <span><span class="legend-dot" style="background:#0F6E56"></span>Direct 18%</span>
+      <span><span class="legend-dot" style="background:#BA7517"></span>Referral 10%</span>
+      <span><span class="legend-dot" style="background:#993556"></span>Social 7%</span>
+    </div>
+    <div style="position:relative;width:100%;height:200px">
+      <canvas id="donutChart" role="img" aria-label="Donut chart of traffic sources: Organic 65%, Direct 18%, Referral 10%, Social 7%.">Organic 65%, Direct 18%, Referral 10%, Social 7%.</canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- Source Table -->
+<div class="section">
+  <div class="section-title">Traffic sources detail</div>
+  <table class="source-table">
+    <thead>
+      <tr>
+        <th style="width:22%">Source</th>
+        <th style="width:12%">Visitors</th>
+        <th style="width:30%">Share</th>
+        <th style="width:12%">Sessions</th>
+        <th style="width:12%">Bounce</th>
+        <th style="width:12%">Change</th>
+      </tr>
+    </thead>
+    <tbody id="sourceBody"></tbody>
+  </table>
+</div>
+
+<!-- Bottom Row -->
+<div class="chart-row">
+
+  <!-- Top Pages -->
+  <div class="section">
+    <div class="section-title">Top pages</div>
+    <table class="top-pages">
+      <thead>
+        <tr>
+          <th>Page</th>
+          <th style="text-align:right">Views</th>
+          <th style="text-align:right">Trend</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="page-path">/home</span></td>
+          <td style="text-align:right">42,100</td>
+          <td style="text-align:right"><span class="spark"><span class="spark-bar" style="height:8px"></span><span class="spark-bar" style="height:12px"></span><span class="spark-bar" style="height:10px"></span><span class="spark-bar" style="height:18px"></span><span class="spark-bar" style="height:14px"></span><span class="spark-bar" style="height:20px"></span></span></td>
+        </tr>
+        <tr>
+          <td><span class="page-path">/blog</span></td>
+          <td style="text-align:right">31,440</td>
+          <td style="text-align:right"><span class="spark"><span class="spark-bar" style="height:10px"></span><span class="spark-bar" style="height:8px"></span><span class="spark-bar" style="height:14px"></span><span class="spark-bar" style="height:12px"></span><span class="spark-bar" style="height:16px"></span><span class="spark-bar" style="height:18px"></span></span></td>
+        </tr>
+        <tr>
+          <td><span class="page-path">/pricing</span></td>
+          <td style="text-align:right">22,870</td>
+          <td style="text-align:right"><span class="spark"><span class="spark-bar" style="height:14px"></span><span class="spark-bar" style="height:16px"></span><span class="spark-bar" style="height:12px"></span><span class="spark-bar" style="height:18px"></span><span class="spark-bar" style="height:14px"></span><span class="spark-bar" style="height:16px"></span></span></td>
+        </tr>
+        <tr>
+          <td><span class="page-path">/about</span></td>
+          <td style="text-align:right">18,230</td>
+          <td style="text-align:right"><span class="spark"><span class="spark-bar" style="height:12px"></span><span class="spark-bar" style="height:10px"></span><span class="spark-bar" style="height:16px"></span><span class="spark-bar" style="height:14px"></span><span class="spark-bar" style="height:12px"></span><span class="spark-bar" style="height:14px"></span></span></td>
+        </tr>
+        <tr>
+          <td><span class="page-path">/contact</span></td>
+          <td style="text-align:right">9,840</td>
+          <td style="text-align:right"><span class="spark"><span class="spark-bar" style="height:6px"></span><span class="spark-bar" style="height:10px"></span><span class="spark-bar" style="height:8px"></span><span class="spark-bar" style="height:12px"></span><span class="spark-bar" style="height:10px"></span><span class="spark-bar" style="height:14px"></span></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Device Breakdown -->
+  <div class="section">
+    <div class="section-title">Device breakdown</div>
+    <div class="device-row" style="margin-bottom:1rem">
+      <div class="device-card">
+        <div class="device-icon"><i class="ti ti-device-desktop" aria-hidden="true"></i></div>
+        <div class="device-val">54%</div>
+        <div class="device-lbl">Desktop</div>
+      </div>
+      <div class="device-card">
+        <div class="device-icon"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+        <div class="device-val">38%</div>
+        <div class="device-lbl">Mobile</div>
+      </div>
+      <div class="device-card">
+        <div class="device-icon"><i class="ti ti-device-tablet" aria-hidden="true"></i></div>
+        <div class="device-val">8%</div>
+        <div class="device-lbl">Tablet</div>
+      </div>
+    </div>
+    <div style="position:relative;width:100%;height:120px">
+      <canvas id="deviceChart" role="img" aria-label="Bar chart of device share: Desktop 54%, Mobile 38%, Tablet 8%.">Desktop 54%, Mobile 38%, Tablet 8%.</canvas>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const COLORS = { organic:'#185FA5', direct:'#0F6E56', referral:'#BA7517', social:'#993556' };
+
+const sources = [
+  { name:'Organic search', color:COLORS.organic, visitors:54803, share:65, sessions:61240, bounce:'34.2%', change:'+14.2%', up:true },
+  { name:'Direct', color:COLORS.direct, visitors:15176, share:18, sessions:16900, bounce:'41.8%', change:'+6.5%', up:true },
+  { name:'Referral', color:COLORS.referral, visitors:8431, share:10, sessions:9100, bounce:'47.3%', change:'-2.1%', up:false },
+  { name:'Social', color:COLORS.social, visitors:5902, share:7, sessions:6300, bounce:'55.6%', change:'+21.4%', up:true },
+];
+
+const tbody = document.getElementById('sourceBody');
+sources.forEach(s => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><div class="source-name"><span class="dot" style="background:${s.color}"></span>${s.name}</div></td>
+    <td>${s.visitors.toLocaleString()}</td>
+    <td><div style="display:flex;align-items:center;gap:8px"><div class="bar-wrap" style="flex:1"><div class="bar-fill" style="width:${s.share}%;background:${s.color}"></div></div><span style="font-size:11px;color:var(--color-text-secondary);min-width:28px">${s.share}%</span></div></td>
+    <td>${s.sessions.toLocaleString()}</td>
+    <td>${s.bounce}</td>
+    <td><span class="badge ${s.up?'badge-up':'badge-down'}">${s.change}</span></td>`;
+  tbody.appendChild(tr);
+});
+
+const months = ['Jan','Feb','Mar','Apr','May','Jun'];
+new Chart(document.getElementById('lineChart'), {
+  type:'line',
+  data:{
+    labels: months,
+    datasets:[
+      { label:'Organic', data:[18200,19800,21400,23100,24600,26100], borderColor:COLORS.organic, backgroundColor:'rgba(24,95,165,0.06)', fill:true, tension:0.35, pointRadius:3, borderWidth:2 },
+      { label:'Direct',  data:[5100,5600,5900,6200,6700,7100],   borderColor:COLORS.direct,  backgroundColor:'transparent', tension:0.35, pointRadius:3, borderWidth:2, borderDash:[4,3] },
+      { label:'Referral',data:[2300,2700,3100,3500,3800,4100],   borderColor:COLORS.referral,backgroundColor:'transparent', tension:0.35, pointRadius:3, borderWidth:2, borderDash:[2,3] },
+      { label:'Social',  data:[1200,1500,1900,2200,2600,3000],   borderColor:COLORS.social,  backgroundColor:'transparent', tension:0.35, pointRadius:3, borderWidth:2, borderDash:[6,3] },
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ display:false }, tooltip:{ mode:'index', intersect:false } },
+    scales:{
+      x:{ grid:{ color:'rgba(0,0,0,0.05)' }, ticks:{ font:{ size:11 }, color:'#888' } },
+      y:{ grid:{ color:'rgba(0,0,0,0.05)' }, ticks:{ font:{ size:11 }, color:'#888', callback: v => (v/1000).toFixed(0)+'k' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('donutChart'), {
+  type:'doughnut',
+  data:{
+    labels:['Organic','Direct','Referral','Social'],
+    datasets:[{ data:[65,18,10,7], backgroundColor:[COLORS.organic,COLORS.direct,COLORS.referral,COLORS.social], borderWidth:2, borderColor:'#fff', hoverOffset:6 }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, cutout:'68%',
+    plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label: ctx => ` ${ctx.label}: ${ctx.parsed}%` } } }
+  }
+});
+
+new Chart(document.getElementById('deviceChart'), {
+  type:'bar',
+  data:{
+    labels:['Desktop','Mobile','Tablet'],
+    datasets:[{ data:[54,38,8], backgroundColor:['#185FA5','#378ADD','#85B7EB'], borderRadius:4, borderSkipped:false }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ display:false } },
+    scales:{
+      x:{ grid:{ display:false }, ticks:{ font:{ size:11 }, color:'#888' } },
+      y:{ grid:{ color:'rgba(0,0,0,0.05)' }, ticks:{ font:{ size:11 }, color:'#888', callback: v => v+'%' }, max:70 }
+    }
+  }
+});
+</script>
+</body>
+</html>
